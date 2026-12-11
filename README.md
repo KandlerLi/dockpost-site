@@ -1,13 +1,13 @@
 # dockpost-site
 
-The web presence of [Dockpost](https://github.com/KandlerLi/dockpost), the open-source,
+The web presence of [Dockpost](https://github.com/dockpost/dockpost), the open-source,
 add-on based mail client: the `dockpost.org` domain, and later its website.
 
 The app, its add-on SDK and their documentation live in the Dockpost repository; this one
 holds what is served under `dockpost.org`.
 
 Decisions about the domain, the website and its hosting are ADRs in the Dockpost
-repository's [`docs/decisions/`](https://github.com/KandlerLi/dockpost/tree/main/docs/decisions).
+repository's [`docs/decisions/`](https://github.com/dockpost/dockpost/tree/main/docs/decisions).
 
 ## What is here
 
