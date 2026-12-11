@@ -1,5 +1,6 @@
 locals {
-  domain = aws_route53_zone.dockpost.name
+  domain  = aws_route53_zone.dockpost.name
+  domains = [local.domain, "www.${local.domain}"]
 }
 
 # The account's shared customer managed key; the roles may describe it and list aliases.
@@ -91,8 +92,9 @@ resource "aws_s3_bucket_policy" "site" {
 resource "aws_acm_certificate" "site" {
   provider = aws.us_east_1
 
-  domain_name       = local.domain
-  validation_method = "DNS"
+  domain_name               = local.domain
+  subject_alternative_names = ["www.${local.domain}"]
+  validation_method         = "DNS"
 
   lifecycle {
     create_before_destroy = true
@@ -130,7 +132,7 @@ resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   is_ipv6_enabled     = true
   default_root_object = "index.html"
-  aliases             = [local.domain]
+  aliases             = local.domains
   price_class         = "PriceClass_100"
 
   origin {
@@ -163,11 +165,11 @@ resource "aws_cloudfront_distribution" "site" {
 }
 
 resource "aws_route53_record" "site" {
-  for_each = toset(["A", "AAAA"])
+  for_each = { for pair in setproduct(local.domains, ["A", "AAAA"]) : join(" ", pair) => pair }
 
   zone_id = aws_route53_zone.dockpost.zone_id
-  name    = local.domain
-  type    = each.key
+  name    = each.value[0]
+  type    = each.value[1]
 
   alias {
     name                   = aws_cloudfront_distribution.site.domain_name
@@ -182,4 +184,14 @@ output "bucket_name" {
 
 output "distribution_id" {
   value = aws_cloudfront_distribution.site.id
+}
+
+moved {
+  from = aws_route53_record.site["A"]
+  to   = aws_route53_record.site["dockpost.org A"]
+}
+
+moved {
+  from = aws_route53_record.site["AAAA"]
+  to   = aws_route53_record.site["dockpost.org AAAA"]
 }
