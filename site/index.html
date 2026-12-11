@@ -5,43 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dockpost: calm mail, nothing more</title>
   <meta name="description" content="Dockpost is an open-source mail client for Windows, macOS and Linux. A small core, and everything you see is an add-on.">
+  <link rel="canonical" href="https://dockpost.org/">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <img src="logo.svg" alt="" width="96" height="96">
-    <h1>Dockpost</h1>
-    <p class="tagline">Calm mail. Nothing more.</p>
-    <p>An open-source mail client for Windows, macOS and Linux with a deliberately small
-      core. Everything you see, the mail view included, is an add-on you can disable,
-      remove or replace.</p>
-    <p class="actions">
-      <a class="button" href="https://github.com/dockpost/dockpost/releases">Download</a>
-      <a class="button secondary" href="https://github.com/dockpost/dockpost">Source on GitHub</a>
-    </p>
-    <p class="status">Before 1.0: mail, calendars and tasks work with JMAP servers such as
-      Stalwart and with Outlook.com. The builds are not code-signed yet, so your system warns
-      before the first start; the <a href="https://github.com/dockpost/dockpost#installing">install notes</a> say what to do.</p>
+  <header class="hero">
+    <div class="intro">
+      <img class="logo" src="logo.svg" alt="" width="88" height="88">
+      <h1>Dockpost</h1>
+      <p class="tagline">Calm mail. Nothing more.</p>
+      <p>An open-source mail client for Windows, macOS and Linux with a deliberately small
+        core. Everything you see, the mail view included, is an add-on you can disable,
+        remove or replace.</p>
+      <p class="actions">
+        <a class="button" href="https://github.com/dockpost/dockpost/releases">Download</a>
+        <a class="button secondary" href="https://github.com/dockpost/dockpost">Source on GitHub</a>
+      </p>
+    </div>
+    <figure class="window float">
+      <img src="img/mail.png" alt="Dockpost's mail view: folders, and an inbox with six messages" width="603" height="500">
+    </figure>
   </header>
 
   <main>
-    <section>
-      <h2>Mail, calendar and tasks</h2>
-      <p>Read, write, archive and undo; a week view for your calendars; task lists that sync
-        with the server. JMAP servers and personal Outlook.com accounts come built in.</p>
+    <section class="card feature reveal">
+      <figure class="window"><img src="img/calendar.png" alt="A week in Dockpost's calendar view" width="642" height="1000" loading="lazy"></figure>
+      <div>
+        <h2>Mail, calendar and tasks</h2>
+        <p>Read, write, archive and undo; a week view for your calendars; task lists that
+          sync with the server. JMAP servers such as Stalwart and personal Outlook.com
+          accounts come built in.</p>
+        <figure class="window"><img src="img/tasks.png" alt="A task list in Dockpost" width="914" height="270" loading="lazy"></figure>
+      </div>
     </section>
-    <section>
-      <h2>Add-ons all the way down</h2>
-      <p>Views are web pages in a sandbox that reach your data only through the permissions
-        they ask for. Providers that talk to other servers are WebAssembly components. Both
-        are signed by their authors.</p>
-    </section>
-    <section>
-      <h2>Build your own</h2>
-      <p>The <a href="https://github.com/dockpost/dockpost/blob/main/docs/addons/README.md">add-on guide</a>
-        walks through a view and a provider; the SDK and its contracts are frozen at 1.0.</p>
-    </section>
+
+    <div class="grid">
+      <section class="card reveal">
+        <span class="icon" aria-hidden="true">🧩</span>
+        <h2>Add-ons all the way down</h2>
+        <p>Views are web pages in a sandbox that reach your data only through the
+          permissions they ask for. Providers that talk to other servers are WebAssembly
+          components. Both are signed by their authors.</p>
+      </section>
+      <section class="card reveal">
+        <span class="icon" aria-hidden="true">🛠️</span>
+        <h2>Build your own</h2>
+        <p>The <a href="https://github.com/dockpost/dockpost/blob/main/docs/addons/README.md">add-on guide</a>
+          walks through a view and a provider; the SDK and its contracts are frozen at 1.0.</p>
+      </section>
+      <section class="card reveal">
+        <span class="icon" aria-hidden="true">🚧</span>
+        <h2>Before 1.0</h2>
+        <p>The builds are not code-signed yet, so your system warns before the first start;
+          the <a href="https://github.com/dockpost/dockpost#installing">install notes</a> say
+          what to do.</p>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -50,5 +70,12 @@
       <a href="https://www.jkandler.de/impressum.html">Legal notice</a> ·
       <a href="https://www.jkandler.de/datenschutz.html">Privacy</a></p>
   </footer>
+  <script>
+    document.documentElement.classList.add("js");
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("shown"); seen.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => seen.observe(el));
+  </script>
 </body>
 </html>
